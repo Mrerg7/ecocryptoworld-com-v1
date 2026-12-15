@@ -1,57 +1,18 @@
 export const SITE = {
   name: 'ecocryptoworld.com',
-  title: 'ecocryptoworld.com • Eco Crypto World | Premium Domain for Sale',
+  title: 'ecocryptoworld.com — Eco Crypto World Concept Preview (Domain for Sale)',
   description:
-    'ecocryptoworld.com — The premium .com domain for "Eco Crypto World". A powerful, mission-driven brand for the intersection of cryptocurrency, sustainability, regenerative finance, and planetary impact.',
-  url: 'https://ecocryptoworld.com/',
+    'Illustrative concept preview for ecocryptoworld.com (Eco Crypto World) — a brand concept at the intersection of ecology, climate stewardship, and open cryptographic ledgers. Domain-only sale; serious offers considered.',
+  url: 'https://ecocryptoworld.com',
   locale: 'en_US',
   acquisitionEmail: 'sales@desertrich.com',
-  updated: '2026-09-25',
+  updated: '2026-12-14',
+  askingLine: 'Serious offers considered',
+  legalNotice:
+    'This website is an illustrative concept preview created solely to present the domain name ecocryptoworld.com for acquisition (Serious offers considered; inquiries to sales@desertrich.com). This site is not an operating business and offers no services, accounts, custody, tokens, or products of any kind. It is unaffiliated with any company, exchange, protocol, institution, agency, website, or individual. All material here is illustrative content only and is not financial, tax, or legal advice, and not an offer of securities. This is a domain-only sale covering the registration alone, closed through an escrow provider chosen by buyer and seller.',
 } as const;
 
-/** Public asking price — must stay identical to the Offer.price structured data in SEO.astro. */
-export const DOMAIN_PRICE = {
-  amount: '27500.00',
-  currency: 'USD',
-  display: '$27,500',
-} as const;
+export const OG_IMAGE = 'https://ecocryptoworld.com/og-ecocryptoworld-com.jpg';
 
-const SUBJECT = `${SITE.name} — Domain Acquisition Inquiry`;
-
-export const ACQUISITION_MAILTO = `mailto:${SITE.acquisitionEmail}?subject=${encodeURIComponent(
-  SUBJECT,
-)}&body=${encodeURIComponent(
-  'Hello,\n\nI am interested in acquiring ecocryptoworld.com. Please share availability, terms, and next steps.\n\n— ',
-)}`;
-
-/** Compose a pre-filled inquiry email from the on-page offer form. */
-export function buildInquiryMailto(input: {
-  name: string;
-  email: string;
-  offer?: string;
-  message?: string;
-}): string {
-  const lines = [
-    'Hello,',
-    '',
-    `I would like to discuss acquiring ${SITE.name}.`,
-    '',
-    `Name: ${input.name}`,
-    `Reply to: ${input.email}`,
-  ];
-
-  const offer = (input.offer ?? '').trim();
-  if (offer) {
-    const normalized = /^\$/.test(offer) ? offer : `$${offer}`;
-    lines.push(`Offer: ${normalized}${/usd/i.test(offer) ? '' : ' USD'}`);
-  }
-
-  if (input.message) {
-    lines.push('', 'Message:', input.message);
-  }
-  lines.push('', '— ');
-
-  return `mailto:${SITE.acquisitionEmail}?subject=${encodeURIComponent(
-    SUBJECT,
-  )}&body=${encodeURIComponent(lines.join('\n'))}`;
-}
+export const ACQUISITION_MAILTO =
+  'mailto:sales@desertrich.com?subject=Offer%3A%20ecocryptoworld.com';

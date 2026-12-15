@@ -1,19 +1,18 @@
 ---
-import { ACQUISITION_MAILTO, DOMAIN_PRICE, SITE } from '../consts';
+import { ACQUISITION_MAILTO, SITE } from '../consts';
 import AcquisitionCTA from './AcquisitionCTA.astro';
 import Icon from './Icon.astro';
 
 interface Props {
-  disclaimer: string;
+  disclaimer?: string;
 }
 
-const { disclaimer } = Astro.props;
-const year = new Date().getFullYear();
+const { disclaimer = SITE.legalNotice } = Astro.props;
 ---
 
 <footer id="acquire" class="border-t border-white/10 bg-zinc-950">
   <div class="mx-auto max-w-screen-xl px-6 py-16 md:py-20">
-    <!-- Sophisticated CTA Card -->
+    <!-- Acquisition Card -->
     <div
       class="relative overflow-hidden rounded-[2rem] border border-emerald-500/25 bg-gradient-to-br from-zinc-950 via-emerald-950/20 to-black p-7 sm:p-10 md:p-14"
     >
@@ -26,12 +25,11 @@ const year = new Date().getFullYear();
             Domain acquisition
           </p>
           <h2 class="font-display text-2xl sm:text-3xl md:text-5xl tracking-tight text-white">
-            {SITE.name} is available for acquisition
+            {SITE.name} is for sale
           </h2>
-          <p class="mt-5 max-w-xl text-lg text-zinc-300">
-            Listed at <strong class="text-white tabular-nums">{DOMAIN_PRICE.display} USD</strong>.
-            Serious buyers and strategic acquirers connect directly for confidential terms,
-            transfer logistics, and flexible closing options. One premium asset. One point of contact.
+          <p class="mt-5 max-w-xl text-base sm:text-lg text-zinc-300">
+            <strong class="text-white">{SITE.askingLine}.</strong> Domain-only sale closed through
+            an escrow provider chosen by buyer and seller. One point of contact via direct email.
           </p>
           <p class="mt-6 font-mono text-sm text-emerald-300">
             <a
@@ -43,20 +41,20 @@ const year = new Date().getFullYear();
           </p>
         </div>
 
-        <div class="flex flex-col gap-4 sm:flex-row lg:flex-col xl:flex-row">
-          <AcquisitionCTA label="Request acquisition terms" variant="accent" class="w-full" icon="envelope" />
+        <div class="flex flex-col gap-4">
+          <AcquisitionCTA label="Email an inquiry" variant="accent" class="w-full" icon="envelope" href={ACQUISITION_MAILTO} />
           <a
-            href="#offer"
+            href="/acquire/"
             class="inline-flex w-full items-center justify-center gap-2 rounded-3xl border border-white/20 px-8 py-4 text-sm font-semibold text-zinc-200 transition hover:border-white/50 hover:text-white no-underline"
           >
             <Icon name="shield-halved" class="w-4 h-4 text-emerald-400" />
-            Escrow-ready • Make an offer
+            <span>Acquisition &amp; escrow details</span>
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Disclaimer -->
+    <!-- Legal Notice -->
     <p class="mx-auto mt-12 max-w-4xl text-center text-xs leading-relaxed text-zinc-400">
       {disclaimer}
     </p>
@@ -65,16 +63,18 @@ const year = new Date().getFullYear();
     <div
       class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-400 md:flex-row"
     >
-      <div>&copy; {year} {SITE.name} — Premium Domain Asset</div>
+      <div>&copy; 2026 {SITE.name}. All rights reserved.</div>
       <nav class="flex flex-wrap justify-center gap-x-6 gap-y-1" aria-label="Footer">
-        <a href="/" class="inline-block py-3 hover:text-white no-underline">Home</a>
-        <a href="#meaning" class="inline-block py-3 hover:text-white no-underline">The Name</a>
-        <a href="#why-premium" class="inline-block py-3 hover:text-white no-underline">Why Premium</a>
-        <a href="#faq" class="inline-block py-3 hover:text-white no-underline">FAQ</a>
-        <a href="#offer" class="inline-block py-3 hover:text-white no-underline">Make an Offer</a>
+        <a href="/" class="inline-block py-2 hover:text-white no-underline">Home</a>
+        <a href="/#meaning" class="inline-block py-2 hover:text-white no-underline">The Name</a>
+        <a href="/#why-name" class="inline-block py-2 hover:text-white no-underline">Brand Fit</a>
+        <a href="/#faq" class="inline-block py-2 hover:text-white no-underline">FAQ</a>
+        <a href="/acquire/" class="inline-block py-2 hover:text-white no-underline">Acquire</a>
+        <a href="/legal/" class="inline-block py-2 hover:text-white no-underline">Legal</a>
+        <a href={ACQUISITION_MAILTO} class="inline-block py-2 text-emerald-300 hover:text-white no-underline">{SITE.acquisitionEmail}</a>
       </nav>
       <div class="text-xs uppercase tracking-wider text-zinc-400">
-        Escrow-protected • Updated {SITE.updated}
+        Domain-only sale · Updated {SITE.updated}
       </div>
     </div>
   </div>

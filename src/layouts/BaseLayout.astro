@@ -5,15 +5,25 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  robots?: string;
+  jsonLd?: unknown;
+  preloadHero?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, robots, jsonLd, preloadHero = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <SEO title={title} description={description} path={Astro.url.pathname} />
+    <SEO
+      title={title}
+      description={description}
+      path={Astro.url.pathname}
+      robots={robots}
+      jsonLd={jsonLd}
+      preloadHero={preloadHero}
+    />
   </head>
   <body class="overflow-x-hidden">
     <slot />

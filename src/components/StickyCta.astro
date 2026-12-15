@@ -1,5 +1,5 @@
 ---
-import { DOMAIN_PRICE } from '../consts';
+import { ACQUISITION_MAILTO, SITE } from '../consts';
 ---
 
 <div
@@ -11,18 +11,18 @@ import { DOMAIN_PRICE } from '../consts';
     class="border-t border-emerald-500/30 bg-zinc-950/95 backdrop-blur-md px-4 py-3 shadow-[0_-12px_40px_rgba(0,0,0,0.5)]"
     style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));"
   >
-    <div class="flex items-center gap-x-4">
+    <div class="flex items-center gap-x-3">
       <div class="min-w-0">
-        <div class="text-xs uppercase tracking-[1.5px] text-zinc-400">Listed at</div>
-        <div class="text-emerald-400 font-semibold tabular-nums text-lg leading-tight">
-          {DOMAIN_PRICE.display}<span class="text-zinc-400 text-xs font-normal"> USD</span>
+        <div class="text-[0.7rem] font-mono uppercase tracking-[1px] text-zinc-400 truncate">{SITE.name}</div>
+        <div class="text-emerald-400 font-semibold text-sm leading-tight truncate">
+          {SITE.askingLine}
         </div>
       </div>
       <a
-        href="#offer"
-        class="ml-auto shrink-0 inline-flex items-center justify-center gap-x-2 rounded-3xl eco-glow text-zinc-950 font-semibold px-6 py-3.5 text-base shadow-lg shadow-emerald-500/20 active:brightness-95 transition-all no-underline"
+        href={ACQUISITION_MAILTO}
+        class="ml-auto shrink-0 inline-flex items-center justify-center gap-x-2 rounded-3xl eco-glow text-zinc-950 font-semibold px-5 py-3 text-sm shadow-lg shadow-emerald-500/20 active:brightness-95 transition-all no-underline whitespace-nowrap"
       >
-        Make an offer
+        Email inquiry
       </a>
     </div>
   </div>
@@ -32,7 +32,7 @@ import { DOMAIN_PRICE } from '../consts';
   const bar = document.getElementById('sticky-cta');
   const hero = document.querySelector('header');
   const hideZones = [
-    document.getElementById('offer'),
+    document.getElementById('inquire'),
     document.querySelector('footer#acquire'),
   ].filter(Boolean) as Element[];
 

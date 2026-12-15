@@ -1,0 +1,64 @@
+---
+import { getEntry } from 'astro:content';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { ACQUISITION_MAILTO, SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbNode, graph, productNode, webPageNode, websiteNode } from '../lib/schema';
+
+const siteEntry = await getEntry('site', 'default');
+if (!siteEntry) throw new Error('Site config missing');
+
+const title = 'Legal Notice — ecocryptoworld.com (Domain for Sale)';
+const description =
+  'Legal notice and domain-only sale terms for ecocryptoworld.com. Illustrative concept preview; not an operating business. Serious offers considered.';
+
+const jsonLd = graph([
+  websiteNode(),
+  productNode(),
+  webPageNode({ path: '/legal/', title, description }),
+  breadcrumbNode([
+    { name: 'Home', path: '/' },
+    { name: 'Legal', path: '/legal/' },
+  ]),
+]);
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Nav />
+  <main class="mx-auto max-w-3xl px-4 pb-16 pt-28 sm:px-6 sm:pt-32">
+    <nav class="mb-6 text-sm text-zinc-500" aria-label="Breadcrumb">
+      <a href="/" class="no-underline hover:text-white">Home</a>
+      <span class="px-2">/</span>
+      <span class="text-zinc-300">Legal</span>
+    </nav>
+
+    <p class="text-xs font-bold uppercase tracking-[2px] text-emerald-400">Disclosure</p>
+    <h1 class="section-header mt-3">Legal notice &amp; <span class="eco-gradient">domain-only terms</span></h1>
+
+    <div class="mt-8 space-y-6 text-base leading-relaxed text-zinc-300">
+      <section class="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
+        <h2 class="text-xl font-semibold text-white">Illustrative concept preview</h2>
+        <p class="mt-3">
+          {SITE.legalNotice}
+        </p>
+      </section>
+
+      <section class="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
+        <h2 class="text-xl font-semibold text-white">No advice or securities offering</h2>
+        <p class="mt-3">
+          Nothing published on {SITE.name} is financial, tax, or legal advice, and nothing here is an offer of securities, a token sale, or a solicitation to transact in digital assets. Prospective buyers should conduct their own independent due diligence and trademark review before entering any transaction.
+        </p>
+      </section>
+
+      <section class="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
+        <h2 class="text-xl font-semibold text-white">Privacy &amp; contact</h2>
+        <p class="mt-3">
+          This static site uses no web forms, no user accounts, and no browser storage or tracking cookies. Inquiries about acquiring {SITE.name} are accepted solely by email at
+          <a href={ACQUISITION_MAILTO} class="font-mono text-emerald-400 no-underline hover:text-white">{SITE.acquisitionEmail}</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer disclaimer={siteEntry.data.disclaimer} />
+</BaseLayout>

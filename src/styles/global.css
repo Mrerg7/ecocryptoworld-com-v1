@@ -61,12 +61,12 @@
   }
 
   .section-header {
-    @apply text-[2.25rem] sm:text-[2.75rem] md:text-[3.25rem] leading-[1.05] font-bold tracking-[-0.03em] sm:tracking-[-0.04em];
+    @apply text-[2.1rem] sm:text-[2.75rem] md:text-[3.25rem] leading-[1.05] font-bold tracking-[-0.03em] sm:tracking-[-0.04em];
     overflow-wrap: anywhere;
   }
 
   .eco-gradient {
-    background: linear-gradient(135deg, #10b981 0%, #059669 50%, #10b981 100%);
+    background: linear-gradient(135deg, #10b981 0%, #059669 50%, #34d399 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -90,7 +90,7 @@
   }
 
   .hero-bg {
-    background-image: linear-gradient(rgba(9, 9, 11, 0.70), rgba(9, 9, 11, 0.90)), url('https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/d7753631-936b-4121-4c3f-fa95f9393600/public');
+    background-image: linear-gradient(rgba(9, 9, 11, 0.76), rgba(9, 9, 11, 0.92)), url('/hero-ecocryptoworld.jpg');
     background-size: cover;
     background-position: center;
     /* fixed backgrounds break mobile Safari layout / paint — keep scroll on small screens */
@@ -108,7 +108,7 @@
   }
 
   .reason-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
     box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
     border-color: rgba(16, 185, 129, 0.5);
   }

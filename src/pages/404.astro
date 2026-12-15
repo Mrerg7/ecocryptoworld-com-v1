@@ -1,0 +1,46 @@
+---
+import { getEntry } from 'astro:content';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { ACQUISITION_MAILTO, SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { graph, productNode, webPageNode, websiteNode } from '../lib/schema';
+
+const siteEntry = await getEntry('site', 'default');
+if (!siteEntry) throw new Error('Site config missing');
+
+const title = 'Page Not Found — ecocryptoworld.com (Domain for Sale)';
+const description =
+  'The requested page does not exist. ecocryptoworld.com is an illustrative concept preview for a domain-only sale. Serious offers considered.';
+
+const jsonLd = graph([
+  websiteNode(),
+  productNode(),
+  webPageNode({ path: '/404.html', title, description }),
+]);
+---
+
+<BaseLayout title={title} description={description} robots="noindex, follow" jsonLd={jsonLd}>
+  <Nav />
+  <main class="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-center justify-center px-4 pb-16 pt-32 text-center sm:px-6">
+    <p class="text-xs font-bold uppercase tracking-[2px] text-emerald-400">404 · Not found</p>
+    <h1 class="section-header font-display mt-3 font-extrabold">
+      <span class="eco-gradient">Page not found</span>
+    </h1>
+    <p class="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+      The requested page does not exist. <strong class="text-white">{SITE.name}</strong> is an illustrative concept preview for a domain-only sale. {SITE.askingLine}.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href="/" class="inline-flex min-h-12 items-center justify-center rounded-3xl px-7 py-3 text-sm font-semibold text-zinc-950 no-underline eco-glow">
+        Go to homepage
+      </a>
+      <a href="/acquire/" class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-zinc-700 px-7 py-3 text-sm font-semibold text-zinc-200 no-underline hover:text-white">
+        Acquisition details
+      </a>
+      <a href={ACQUISITION_MAILTO} class="inline-flex min-h-12 items-center justify-center rounded-3xl border border-zinc-700 px-7 py-3 text-sm font-semibold text-emerald-300 no-underline hover:text-white">
+        Email {SITE.acquisitionEmail}
+      </a>
+    </div>
+  </main>
+  <Footer disclaimer={siteEntry.data.disclaimer} />
+</BaseLayout>
