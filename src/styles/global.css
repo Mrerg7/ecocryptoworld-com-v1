@@ -29,6 +29,10 @@
     overflow-wrap: anywhere;
   }
 
+  [hidden] {
+    display: none !important;
+  }
+
   summary::-webkit-details-marker {
     display: none;
   }

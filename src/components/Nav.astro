@@ -66,7 +66,7 @@ const links = [
 <div
   id="mobile-menu"
   hidden
-  class="fixed inset-0 bg-zinc-950/95 z-[90] flex flex-col p-8 pt-20 text-xl overflow-y-auto"
+  class="hidden lg:hidden fixed inset-0 bg-zinc-950/95 z-[90] flex-col p-8 pt-20 text-xl overflow-y-auto"
 >
   <button
     id="mobile-menu-close"
@@ -111,14 +111,22 @@ const links = [
   const closeMenu = () => {
     if (!mobileMenu || !mobileBtn) return;
     mobileMenu.hidden = true;
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
     mobileBtn.setAttribute('aria-expanded', 'false');
   };
 
   mobileBtn?.addEventListener('click', () => {
     if (!mobileMenu) return;
     const isOpen = !mobileMenu.hidden;
-    mobileMenu.hidden = isOpen;
-    mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+    if (isOpen) {
+      closeMenu();
+    } else {
+      mobileMenu.hidden = false;
+      mobileMenu.classList.remove('hidden');
+      mobileMenu.classList.add('flex');
+      mobileBtn.setAttribute('aria-expanded', 'true');
+    }
   });
 
   mobileClose?.addEventListener('click', closeMenu);
